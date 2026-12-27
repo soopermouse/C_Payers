@@ -1,0 +1,23 @@
+{
+  "provider_id": "REPLACE",
+  "payer_id": null,
+  "payer_class": "public_authority",
+  "connector": "RO",
+  "channel": "pias_ambulatory",
+  "payer_country": "RO",
+  "currency": "RON",
+  "core_payer_type": "external_statutory",
+  "core_payer_ref": "REPLACE",
+  "payer_ref": "REPLACE",
+  "payer_display_name": "Authorised statutory institution",
+  "provider_ref": "REPLACE",
+  "jurisdiction_ref": "REPLACE",
+  "contract_ref": "REPLACE",
+  "legal_ref": "REPLACE",
+  "spec_release": "REPLACE",
+  "gateway_ref": "REPLACE",
+  "receipt_public_key": "REPLACE",
+  "gateway_actor": "REPLACE",
+  "mode": "gateway",
+  "evidence_ref": "REPLACE"
+}

@@ -1,0 +1,580 @@
+{
+  "scope": "Application-owned handoff profiles; not official native formats. National regional rules and tariffs are configured with approved evidence. SDO is reporting, not itself Italian reimbursement. EESSI is institution-to-institution, not an open provider API.",
+  "sources": {
+    "RO": [
+      "https://portal.cnas.ro/cnas/pias/specificatii",
+      "https://portal.cnas.ro/cnas/pias/aplicatii"
+    ],
+    "NL": [
+      "https://www.vecozo.nl/diensten/declareren",
+      "https://www.nza.nl/vraag-en-antwoord/medisch-specialistische-zorg/fp---wat-maakt-de-facultatieve-prestatie-anders-dan-de-landelijke-dbc-systematiek"
+    ],
+    "BE": [
+      "https://www.inami.fgov.be/fr/professionnels/professionnels-de-la-sante/medecins/exercice-du-metier/facturation-electronique-obligatoire-pour-les-medecins",
+      "https://www.inami.fgov.be/fr/themes/soins-de-sante-cout-et-remboursement/l-attestation-electronique-ou-eattest"
+    ],
+    "FR": [
+      "https://www.sesam-vitale.fr/web/sesam-vitale/catalogue-produits-epsl?se=Solutions+de+facturation+SESAM-Vitale",
+      "https://www.ameli.fr/medecin/exercice-liberal/facturation-remuneration/tiers-payant-modalites-regles-facturation/tiers-payant-modalites-regles-facturation"
+    ],
+    "DE": [
+      "https://update.kbv.de/ita-update/Vorquartale/ita_update_2026_Q4/Abrechnung/KBV_ITA_VGEX_Anforderungskatalog_KVDT.pdf",
+      "https://www.bundesgesundheitsministerium.de/aerztliche-verguetung/seite"
+    ],
+    "ES": [
+      "https://eurohealthobservatory.who.int/publications/i/spain-health-system-summary-2026"
+    ],
+    "IT": [
+      "https://eurohealthobservatory.who.int/monitors/health-systems-monitor/countries-hspm/hspm/italy-2023/financing/payment-mechanisms",
+      "https://www.salute.gov.it/new/it/tema/assistenza-ospedaliera/il-flusso-informativo-sdo/"
+    ],
+    "SE": [
+      "https://eurohealthobservatory.who.int/publications/i/sweden-health-system-summary-2026",
+      "https://skr.se/styrningochledningikommunerochregioner/driftformer.8503.html"
+    ],
+    "EEA": [
+      "https://europa.eu/youreurope/citizens/health/planned-healthcare/right-to-treatment/index_en.htm",
+      "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/digitalisation-social-security-coordination/electronic-exchange-social-security-information-eessi_en"
+    ]
+  },
+  "comparative": [
+    "https://eurohealthobservatory.who.int/publications/i/health-financing-in-europe-collection-coverage-pooling-and-purchasing",
+    "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A12016E168"
+  ],
+  "profiles": {
+    "BE": {
+      "authority": "INAMI / RIZIV / MyCareNet",
+      "channels": {
+        "be_contract_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "INAMI_CONTRACT"
+          ]
+        },
+        "be_hospital": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "episode_bundle",
+            "fee_for_service"
+          ],
+          "systems": [
+            "INAMI_HOSPITAL_CONTRACT"
+          ]
+        },
+        "mycarenet_eattest": {
+          "classes": [
+            "self_pay"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "INAMI_NOMENCLATURE"
+          ]
+        },
+        "mycarenet_efact": {
+          "classes": [
+            "statutory_insurance",
+            "public_authority"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "INAMI_NOMENCLATURE"
+          ]
+        }
+      },
+      "currency": "EUR",
+      "name": "Belgium"
+    },
+    "DE": {
+      "authority": "KV / GKV / PKV",
+      "channels": {
+        "de_contract_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "DE_CONTRACT"
+          ]
+        },
+        "de_private": {
+          "classes": [
+            "private_insurance",
+            "self_pay"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "DE_GOAE",
+            "DE_GOZ"
+          ]
+        },
+        "kv_kvdt": {
+          "classes": [
+            "statutory_insurance"
+          ],
+          "interval": "quarter",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "DE_EBM"
+          ]
+        },
+        "sgb301_hospital": {
+          "classes": [
+            "statutory_insurance",
+            "public_authority"
+          ],
+          "interval": "month",
+          "models": [
+            "episode_bundle",
+            "fee_for_service"
+          ],
+          "systems": [
+            "DE_DRG",
+            "DE_HOSPITAL_CONTRACT"
+          ]
+        }
+      },
+      "currency": "EUR",
+      "name": "Germany"
+    },
+    "EEA": {
+      "authority": "Authorized competent institutions / patient reimbursement",
+      "channels": {
+        "directive": {
+          "classes": [
+            "self_pay"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service",
+            "episode_bundle"
+          ],
+          "systems": [
+            "TREATMENT_COUNTRY_CODE"
+          ]
+        },
+        "ehic": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service",
+            "episode_bundle"
+          ],
+          "systems": [
+            "TREATMENT_COUNTRY_CODE"
+          ]
+        },
+        "s2": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service",
+            "episode_bundle"
+          ],
+          "systems": [
+            "TREATMENT_COUNTRY_CODE"
+          ]
+        }
+      },
+      "currency": null,
+      "name": "Cross-border"
+    },
+    "ES": {
+      "authority": "Regional health service / SNS",
+      "channels": {
+        "es_regional_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "ES_REGIONAL_CONTRACT"
+          ]
+        },
+        "es_regional_services": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service",
+            "episode_bundle"
+          ],
+          "systems": [
+            "ES_REGIONAL_CATALOGUE"
+          ]
+        }
+      },
+      "currency": "EUR",
+      "name": "Spain"
+    },
+    "FR": {
+      "authority": "Assurance Maladie / SESAM-Vitale",
+      "channels": {
+        "fr_contract_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "FR_CONTRACT"
+          ]
+        },
+        "fr_hospital": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "episode_bundle",
+            "fee_for_service"
+          ],
+          "systems": [
+            "FR_GHS",
+            "FR_HOSPITAL_CONTRACT"
+          ]
+        },
+        "sesam_dre": {
+          "classes": [
+            "private_insurance",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "FR_CCAM",
+            "FR_NGAP",
+            "FR_NABM",
+            "FR_LPP",
+            "FR_CIP"
+          ]
+        },
+        "sesam_fse": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "FR_CCAM",
+            "FR_NGAP",
+            "FR_NABM",
+            "FR_LPP",
+            "FR_CIP"
+          ]
+        }
+      },
+      "currency": "EUR",
+      "name": "France"
+    },
+    "IT": {
+      "authority": "SSN / regional authority / ASL",
+      "channels": {
+        "it_regional_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "IT_REGIONAL_CONTRACT"
+          ]
+        },
+        "it_regional_services": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service",
+            "episode_bundle"
+          ],
+          "systems": [
+            "IT_REGIONAL_TARIFF",
+            "IT_DRG"
+          ]
+        }
+      },
+      "currency": "EUR",
+      "name": "Italy"
+    },
+    "NL": {
+      "authority": "VECOZO / Vektis",
+      "channels": {
+        "nl_contract_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "NZA_CONTRACT"
+          ]
+        },
+        "vecozo_ambulatory": {
+          "classes": [
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "VEKTIS_PRESTATIE"
+          ]
+        },
+        "vecozo_dbc": {
+          "classes": [
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "episode_bundle"
+          ],
+          "systems": [
+            "NZA_DBC_ZORGPRODUCT"
+          ]
+        }
+      },
+      "currency": "EUR",
+      "name": "Netherlands"
+    },
+    "PRIVATE": {
+      "authority": "Patient / sponsor / contracted insurer",
+      "channels": {
+        "private_contract": {
+          "classes": [
+            "private_insurance",
+            "private_sponsor"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "REVIEWED_PRIVATE_CONTRACT"
+          ]
+        },
+        "private_invoice": {
+          "classes": [
+            "self_pay",
+            "private_sponsor",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service",
+            "episode_bundle"
+          ],
+          "systems": [
+            "REVIEWED_PRIVATE_TARIFF"
+          ]
+        }
+      },
+      "currency": null,
+      "name": "Private funding"
+    },
+    "RO": {
+      "authority": "CNAS / CJAS",
+      "channels": {
+        "cnas_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "CNAS_CONTRACT"
+          ]
+        },
+        "pias_ambulatory": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "CNAS_NOMENCLATURE"
+          ]
+        },
+        "pias_hospital": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "episode_bundle",
+            "fee_for_service"
+          ],
+          "systems": [
+            "RO_DRG",
+            "CNAS_NOMENCLATURE"
+          ]
+        },
+        "pias_pharmacy": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service"
+          ],
+          "systems": [
+            "CNAS_MEDICINES"
+          ]
+        }
+      },
+      "currency": "RON",
+      "name": "Romania"
+    },
+    "SE": {
+      "authority": "Region / municipality",
+      "channels": {
+        "se_regional_funding": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "capitation",
+            "global_budget",
+            "programme",
+            "capacity",
+            "performance",
+            "per_diem"
+          ],
+          "systems": [
+            "SE_REGIONAL_CONTRACT"
+          ]
+        },
+        "se_regional_services": {
+          "classes": [
+            "public_authority",
+            "statutory_insurance",
+            "private_insurance"
+          ],
+          "interval": "month",
+          "models": [
+            "fee_for_service",
+            "episode_bundle"
+          ],
+          "systems": [
+            "SE_REGIONAL_TARIFF",
+            "SE_DRG"
+          ]
+        }
+      },
+      "currency": "SEK",
+      "name": "Sweden"
+    }
+  }
+}

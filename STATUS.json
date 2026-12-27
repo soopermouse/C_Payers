@@ -1,40 +1,25 @@
 {
-  "release": "C Payers 1.0.0",
-  "target": "MVP2 software implementation, additive to CacheMed Core",
+  "release": "C Payers Europe 1.0.0",
+  "target": "MVP2 additive source overlay; not national production acceptance",
   "date": "2026-12-27",
-  "deployment_approved": false,
-  "done": [
-    "Payer activation and pause with reviewed operator evidence",
-    "Payer/provider agreement proposal and acceptance via unchanged ClaimsLedger",
-    "Reviewed service-specific plans and owner-requested coverage",
-    "Country/service/currency/amount/date matching; confirmed current encounter and original Core agreement",
-    "Exported claims queue, payer adjudication, evidence requests, provider replies, independent reconsideration",
-    "Independent remittance proposal/review, partial remittance handling and original Core reconciliation",
-    "State/insurer/patient financial allocations from original Core claims",
-    "Payer/provider/patient workspaces, government record funding review, monthly claim and settlement reports, audit",
-    "Opt-in PostgreSQL receipt guard and append-only payer evidence",
-    "Native PostgreSQL scenarios and deterministic independent-process concurrency tests authored"
+  "implemented": [
+    "Eight national connector catalogues and 30 typed handoff channels including EEA and private",
+    "State, statutory and private insurance, self-pay and explicit private sponsor routing",
+    "Fee-for-service and approved episode bundle submission, separate contract funding schedules",
+    "Dedicated gateway credentials, independent finance review, source rechecks, idempotency, append-only evidence and signed receipt binding",
+    "Authenticated mTLS reference inbox, controlled file handoff, receipt import and reviewed settlement through existing ledger",
+    "C Payers Europe workspace, migration, native integration scenario and original C Payers receipt schema preflight"
   ],
-  "verified_this_build": [
-    "33 actual workspace JS mock DOM/network checks passed",
-    "node --check passed",
-    "No path overlap with extracted Core, C Hospital v1.1.2, Dr C AI and C Care v1.0.1 overlays or six baseline input ZIPs",
-    "Existing ClaimsLedger, ClaimPolicy, ClaimsController, GovernmentFunding, GovernmentFundingController, SubscriptionEntitlement and claims migration byte-identical to original Core archive"
+  "verified": [
+    "21 Python connector tests passed; all 30 profiles exercised",
+    "Python compilation, JavaScript syntax, overlay collision and SHA256 checks"
   ],
-  "partial": [
-    "Native PHP lint and PostgreSQL integration execution not performed: php and PostgreSQL executables unavailable in build environment",
-    "Real browser/mobile visual QA and actual Symfony HTTP authentication/router testing not executed",
-    "Real payer-specific external clearinghouse and payment integrations depend on separately supplied interfaces, policies and credentials"
+  "open_acceptance": [
+    "PHP 8.3 syntax, Symfony integration and PostgreSQL migration/behavior/concurrency; PHP/PostgreSQL executable unavailable here",
+    "Real browser and mobile QA and live TLS external end-to-end testing",
+    "Country-specific official native encoding, certification/contract, national mapping, accredited intermediary credentials and live transmission acceptance",
+    "Approved regulatory/privacy, financing and payment reconciliation before pilot"
   ],
-  "open_for_pilot": [
-    "Independent native and baseline regression tests",
-    "Actual verified tenant setup, approved programme and evidence review, privacy/retention review, EEA deployment",
-    "Live participant workflow and financial acceptance on staged infrastructure"
-  ],
-  "preservation": {
-    "replace": [],
-    "delete": [],
-    "migration": "Version20261227004000.php",
-    "existing_table_runtime_change": "New INSERT guard on cm_claim_receipts applies only to explicitly activated payers (even paused). Existing source/migrations unchanged. A genuine reviewed C Payers remittance is required before original ledger post. Unenrolled payer behavior remains unchanged."
-  }
+  "not_implemented": ["Native national protocol encoders", "DRG/DBC grouper", "Bank/SEPA/card transfer or payment execution", "Additional country profiles beyond the eight listed"],
+  "preservation": {"replace": [], "delete": [], "existing_table_changes": [], "new_migration": "Version20261227006000"}
 }

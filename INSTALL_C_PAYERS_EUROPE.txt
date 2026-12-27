@@ -1,0 +1,116 @@
+C PAYERS EUROPE 1.0.0 — ADD-ONLY MVP2 SOURCE OVERLAY
+27 December 2026 | Independent acceptance required before real claims.
+
+INSTALLATION
+1. Keep the existing CacheMed Core (PHP 8.3, Symfony, PostgreSQL 13+),
+   C Hospital 1.1.2, C Payers 1.0.0 and Service Claims 1.0.0. This release
+   does not overwrite or delete any installed file. No C HR changes.
+   Confirm the separately listed baseline hashes before deployment.
+2. On a disposable database, run PRECHECK_CPAYERS_BASELINE.sql BEFORE the
+   original C Payers migration if it has not been installed. Five TRUE rows
+   are required. The new migration repeats this safeguard and checks the
+   other known Core columns and required modules before installing new tables.
+3. Merge only the contents of cachemed-core/backend into the installed Core
+   backend. Copy c_payers_europe separately to the Python connector host.
+   No Composer package changes. PHP sodium, PDO pgsql, existing Symfony/DBAL.
+4. Back up the DB. With the full preceding migrations installed:
+      php bin/console doctrine:migrations:migrate --no-interaction
+      php bin/console cache:clear --env=prod
+      php bin/console debug:router | grep cpayers_europe
+   Do not run destructive downgrade: financial evidence must be retained.
+5. On a real disposable *_test DB with all migrations, run:
+      CACHEMED_CPAYERS_EUROPE_TEST_ALLOW=YES \
+      CACHEMED_CPAYERS_EUROPE_TEST_DATABASE_URL='postgresql://USER:PASSWORD@HOST/NAME_test' \
+        php tests/CPayersEurope/native.php
+   Also rerun baseline C Payers, Service Claims, Core and C Hospital native
+   tests. Validate real router/auth and browser/mobile. Do not use live PHI.
+6. Set CACHEMED_CPAYERS_EUROPE_ENABLED=1 only on an independently approved
+   installation with the existing C Payers/claims feature flags and tenant
+   subscriptions enabled. Access /c-payers/europe. Existing /c-payers and
+   /service-claims remain unchanged.
+7. Pin each authorised gateway's Ed25519 public key. Generate its private key
+   ONLY on the segregated gateway host, using:
+      python -m c_payers_europe.keygen /private/gateway/receipt.key
+   JSON examples use deliberately unusable placeholders. Populate real
+   route registration, national contract, legal authority, specification
+   release, mapping and opaque provider/payer references before use.
+      php bin/console cachemed:c-payers-europe:configure register /private/route.json
+      php bin/console cachemed:c-payers-europe:configure bind-subject /private/binding.json
+   For revocation use revoke-subject with binding_id and evidence_ref.
+   Expired bindings must be revoked before an independently verified new
+   opaque alias can be registered. Do not reuse the previous alias.
+   Pause uses route_id and evidence_ref; paused routes cannot transmit.
+   New configurations require a new approved route and key, not edits to
+   the immutable evidence. Protect all operator access and configuration.
+8. Python 3.10+ and cryptography >= 42. Install in your private venv.
+   Separate service users for Core gateway actor and finance reviewers.
+   Worker config, HMAC key (base64 32 byte random key), Core scoped bearer
+   token and client TLS key must be provisioned securely. Set:
+      CACHEMED_CPAYERS_EUROPE_GATEWAY_TOKEN
+      CACHEMED_CPAYERS_EUROPE_HMAC_KEY
+   All private config/key files must be owned by the service account and 0600,
+   the private spool directories 0700. Use separate HMAC keys per route.
+      python -m c_payers_europe.worker /private/worker.json
+   For HTTPS institutional bridge, provision TLS server certificate, CA,
+   client certificate fingerprint, pin receipt key and run on gateway host:
+      python -m c_payers_europe.gateway_inbox /private/gateway.json
+   This is a working authenticated inbox, NOT a national system simulator.
+   Certified national software consumes its jobs and returns native receipts.
+   A stored job returns PENDING only, never acceptance or cash settlement.
+   For a controlled file gateway or operator assisted acknowledgement:
+      python -m c_payers_europe.bridge_receipt SIGNED_JOB NATIVE_RECEIPT \
+        accepted NATIONAL_RECEIPT_REFERENCE PRIVATE_OUTPUT_DIR \
+        --receipt-key /private/gateway/receipt.key --confirm
+   Use accepted/rejected only after verifying the actual national response
+   under the applicable protocol. Never classify receipt bytes by guessing.
+   Import the resulting signed file:
+      python -m c_payers_europe.worker /private/worker.json --import-receipt FILE
+   For scheduled file mode place the signed acknowledgement under
+   spool/inbox/<job-id>.json; its content must not change in place. Import
+   later acknowledgements explicitly. For the reference TLS bridge, place
+   the signed evidence in spool/receipts/<job-id>/<event-id>.json atomically.
+   Retain the native evidence securely under the relevant retention policy.
+
+WORKFLOW AND FINANCE
+- Core records, reviewed source encounters and Service Claims create the
+  actual service claims and payer shares. C Payers is still the umbrella.
+  Europe prepares, reviews and transmits an exported share for a national
+  contract/channel. It never creates a second clinical claim.
+- Clinical source, national mapping, eligibility, patient alias, payer
+  agreement, currency and outstanding share must be independently verified.
+  Independent finance approval, dedicated gateway, exact retry, immutable
+  payload and evidence, no clinical narrative or national identifier in job.
+- The national handoff is an application-owned canonical JSON contract.
+  Country profiles specify destination/channel and code-system requirements;
+  they are not official protocol identifiers, file encodings or grouper
+  implementations. National software maps the approved service/bundle code
+  and opaque vault reference into the actual required national message.
+  Do not invent codes, infer identity, or activate uncatalogued countries.
+- Episode-bundle routes require one confirmed bundle anchor and checks for
+  conflicting Core claims. This is not a DRG/DBC grouper. Existing external
+  export paths remain unchanged: configure one exclusive export route and
+  reconcile historical/open claims; never send the same share twice by
+  different systems. Disable competing legacy export jobs operationally.
+- Contract-based funding is separately approved and reconciled; reviewed
+  aggregate units multiplied by approved rate, monthly/total caps. Verify
+  source evidence, contractual periods, beneficiary lists as applicable,
+  and avoid overlap between budget funding and individual reimbursements.
+  It does not derive national capitation/DRG tariffs or eligibility.
+- Registered public or insurance payer adjudication and real settlement
+  remain in the existing C Payers workflow. External/private receipts are
+  separately proposed and reviewed, then posted through original Core
+  ClaimsLedger. Funding receipts remain separate contract-finance evidence.
+  No payment initiation, banking, card charging or automatic tax invoicing.
+- Private sponsor needs explicit patient-owner authorization. No additional
+  ledger payer type, no duplicate patient claim. Paid patient reimbursement
+  evidence (e.g. Directive or eAttest) is not provider cash.
+- A signed acknowledgement confirms the intermediary's classified response,
+  not statutory clearance or receipt of funds. The intermediary must
+  independently authenticate actual national responses and submissions.
+- Required before production: official interfaces, current rules/contracts,
+  approved/certified software when required, institution credentials,
+  authorization, privacy/retention assessment, mapping validation,
+  full integration and reconciliation with payer, and actual operational QA.
+
+No code from prior releases is included or altered. This is an overlay, not
+a standalone replacement for the complete product.

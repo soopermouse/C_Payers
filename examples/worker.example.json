@@ -1,0 +1,13 @@
+{
+  "core_origin": "https://core.invalid",
+  "route_id": "REPLACE",
+  "mode": "gateway",
+  "gateway_origin": "https://gateway.invalid",
+  "gateway_path": "/country-jobs",
+  "gateway_ref": "REPLACE",
+  "receipt_public_key": "REPLACE",
+  "certificate": "/private/client.crt",
+  "keyfile": "/private/client.key",
+  "cafile": "/private/gateway-ca.pem",
+  "spool_dir": null
+}

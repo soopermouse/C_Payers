@@ -1,0 +1,13 @@
+{
+  "listen_host": "127.0.0.1",
+  "listen_port": 8443,
+  "path": "/country-jobs",
+  "cert": "/private/server.crt",
+  "key": "/private/server.key",
+  "client_ca": "/private/client-ca.pem",
+  "client_cert_sha256": "REPLACE",
+  "route_id": "REPLACE",
+  "gateway_ref": "REPLACE",
+  "spool_dir": "/private/gateway-spool",
+  "receipt_key": "/private/receipt.key"
+}
