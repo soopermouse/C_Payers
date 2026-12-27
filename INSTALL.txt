@@ -1,0 +1,95 @@
+C PAYERS 1.0.0 — MVP2 SOURCE OVERLAY
+CacheMed | 27 December 2026
+
+Add-only. No files in the tested Core, Dr C AI, C Care, C Hospital or C HR
+releases are replaced or removed. The existing claims, funding, allocation
+and settlement ledgers remain authoritative. Do not copy this into the
+public marketing website / MariaDB installation.
+
+1. Copy the contents of cachemed-core/backend/ into the existing CacheMed
+   Core backend root. PHP 8.3, Symfony 6.4, Doctrine DBAL and PostgreSQL are
+   the target; no new Composer dependencies. Use normal PSR-4 autoloading.
+   Run the Core and previously delivered ordered migrations first.
+2. In Core's backend directory, with DATABASE_URL pointing to the intended
+   PostgreSQL database:
+   php bin/console doctrine:migrations:status --env=prod
+   php bin/console doctrine:migrations:migrate --no-interaction --env=prod
+   php bin/console cache:clear --env=prod
+   php bin/console debug:router --env=prod | grep cpayers
+   Migration: DoctrineMigrations\Version20261227004000.
+   If a production schema already has a later migration, review the
+   pending order before applying. Do not run this against the marketing DB.
+3. Enable the existing optional claims module and the new workspace:
+   CACHEMED_CLAIMS_ENABLED=1
+   CACHEMED_CPAYERS_ENABLED=1
+   Set these in your actual backend runtime environment. Neither is enabled
+   by the ZIP.
+4. Activate each verified, EEA government or insurer tenant individually.
+   During initial activation, quiesce the tenant's existing claims receipt
+   writers, including any external jobs, to avoid a cutover race. Review
+   its pre-existing receipts and balances before enabling. The existing
+   paid-subscription policy is reused. Create a private local JSON file:
+   {"organization_id":"<existing verified payer UUID>","evidence_ref":"REVIEWED-CHANGE-001"}
+   php bin/console cachemed:c-payers:configure enable /secure/path/tenant.json --env=prod
+   The command records operator evidence. To pause, use 'pause' with a
+   fresh evidence_ref. The opt-in legacy receipt guard remains engaged
+   even when paused. Do not delete the installation record to evade review.
+5. Open /c-payers on the Core host. Existing CacheMed credentials only.
+   Assign existing organization memberships: owner/administrator for
+   plan approval, agreement proposals, government funding review and
+   second-person remittance review; billing for claims and proposals;
+   auditor read-only. Independent personnel are necessary. Provider
+   finance staff accept agreements/respond to requests; patient owners
+   request or withdraw coverage and view only their own allocations.
+   Patient coverage withdrawal remains possible when a tenant is paused or
+   no longer subscribed, as long as the application is running/enabled.
+6. Existing provider claims creation, attestation and export are used
+   unchanged. Exported Core claims enter the payer queue automatically.
+   Plan terms and legal authority references must correspond to real
+   reviewed external documents; patient acceptance is not a medical-record
+   access grant. The individual member reference is payer-issued and must
+   not be an identity number. Reviewers verify it against the payer's own
+   authoritative evidence before authorizing coverage.
+   Approval is for the assigned whole share; no implicit allocation
+   rewriting. Decline/needs-information and independent reconsideration
+   are supported. An approved share is not a transfer. For actual external
+   settlement, propose an opaque bank/remittance reference and have a
+   different administrator review it. The real ClaimsLedger::receipt()
+   then posts the receipt, balance and whole-claim state within one
+   transaction. Partial external receipts and state/insurer/patient
+   allocations remain supported. Existing external/patient receipt route
+   remains the provider's authoritative route for those shares.
+   Where a legacy share was partially paid before activation, its remaining
+   balance requires a new coverage-matched approval before new receipts.
+   Historical fully settled shares are not re-adjudicated or rewritten.
+7. Government record funding is a separate programme: the workspace
+   reviews pending requests using the existing GovernmentFunding service,
+   shows enrollment and month-specific platform invoices. Existing
+   invitation and patient acceptance routes remain unchanged. It never
+   infers clinical coverage or chart access from platform funding.
+8. Test before deploying: use migrated disposable PostgreSQL only.
+   php tests/CPayers/rules.php
+   CACHEMED_CPAYERS_TEST_ALLOW=YES \
+   CACHEMED_CPAYERS_TEST_DATABASE_URL='postgresql://USER:PASSWORD@localhost/cachemed_test' \
+   php tests/CPayers/native.php
+   node tests/CPayers/ui_contract.cjs
+   Native suite intentionally refuses a non-*_test database and uses
+   independent PHP processes for the overlap test. Run native PHP lint on
+   all shipped PHP files and the existing Core regression suites. Follow
+   with the real Symfony HTTP/browser tests and staged deployment.
+9. Service integration: all APIs are under /api/v1/c-payers. See API.json.
+   Existing bearer authentication, per-operation Idempotency-Key and
+   JSON schemas. No new transport provider, credentials or automatic
+   payment instructions. Do not put clinical text or national IDs in
+   evidence fields. Idempotency timeouts are retried with exact body/key.
+   Use HTTPS in deployment. Review programme/privacy retention, lawful
+   basis, evidence availability and local healthcare reimbursement rules
+   with the actual operating authority.
+
+Scope limits: domestic EEA-based verified payer/provider agreements
+(country-matched); no automatic statutory entitlement, country-specific
+clearinghouse adapters, live payment rails, clinical record disclosure,
+automatic reallocation, partial-share denial or money movement. Disputed or
+corrected bills after payout need the existing governed financial correction
+process; this overlay will not silently reverse previous financial evidence.
+No legal, clinical, financial or production certification is claimed.

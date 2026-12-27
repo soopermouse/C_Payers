@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>C Payers | CacheMed</title><link rel="stylesheet" href="/c-payers-assets/workspace.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="mark">C</span><div><strong>C Payers</strong><small>CacheMed · Coverage &amp; reimbursement</small></div></div><button id="logout" type="button" class="secondary" hidden>Sign out</button></header>
+<main>
+<section id="login" class="login panel">
+ <h1>Reimbursement workspace</h1><p>Sign in with your CacheMed account. Access is determined by your verified organization or patient account.</p>
+ <form id="login-form"><label>Email<input id="email" type="email" autocomplete="username" required></label><label>Password<input id="password" type="password" autocomplete="current-password" required></label><button type="submit">Sign in</button></form>
+</section>
+<section id="workspace" hidden>
+ <div class="context"><div><p class="eyebrow">FINANCIAL OPERATIONS</p><h1 id="workspace-title">C Payers</h1></div><div class="selectors"><label>Workspace<select id="mode"></select></label><label>Account<select id="account"></select></label></div></div>
+ <nav id="tabs" aria-label="Workspace sections"></nav>
+ <div class="toolbar"><h2 id="view-title">Claims queue</h2><div class="controls"><label id="month-label" hidden>Reporting month<input type="month" id="month"></label><button id="refresh" class="secondary">Refresh</button><button id="export" class="secondary" hidden>Download JSON</button></div></div>
+ <div id="metrics" class="metrics" hidden></div>
+ <p id="description" class="muted"></p><section id="create" class="panel" hidden></section>
+ <div class="workgrid"><section class="panel results"><div id="table" class="table-wrap"></div><div id="pages" class="pages"><button id="previous" class="secondary">Previous</button><span id="page-label">Page 1</span><button id="next" class="secondary">Next</button></div></section><aside id="detail" class="panel detail"><h3>Review desk</h3><p class="muted">Select a row to inspect its evidence and available actions.</p></aside></div>
+ <p class="footnote">Recorded determinations are made by authorized staff. CacheMed records externally settled payments; it does not initiate transfers. Funding of CacheMed patient records is separate from healthcare reimbursement.</p>
+</section>
+<div id="status" role="status" aria-live="polite"></div>
+</main><script src="/c-payers-assets/workspace.js" defer></script></body></html>

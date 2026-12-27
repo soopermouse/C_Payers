@@ -1,0 +1,207 @@
+{
+  "schema": "cachemed.c-payers.v1",
+  "authentication": "Existing CacheMed Bearer token; verified organization membership and activation enforced server-side. Patient-owner and provider roles scoped separately.",
+  "write": {
+    "method": "POST",
+    "path": "/api/v1/c-payers/{organization}/operations/{operation}",
+    "headers": {
+      "Content-Type": "application/json",
+      "Idempotency-Key": "Unique opaque string, 8\u2013120 safe characters"
+    },
+    "unknown_fields": "rejected",
+    "confirm": true,
+    "operations": {
+      "agreement.propose": {
+        "required_fields": [
+          "provider_id",
+          "contract_ref",
+          "confirm"
+        ]
+      },
+      "agreement.accept": {
+        "required_fields": [
+          "provider_id",
+          "agreement_id",
+          "confirm"
+        ]
+      },
+      "funding.review": {
+        "required_fields": [
+          "funding_id",
+          "decision",
+          "evidence_ref",
+          "confirm"
+        ]
+      },
+      "plan.create": {
+        "required_fields": [
+          "service_code",
+          "currency",
+          "max_minor",
+          "start_date",
+          "end_date",
+          "terms_ref",
+          "authority_ref",
+          "confirm"
+        ]
+      },
+      "plan.activate": {
+        "required_fields": [
+          "plan_id",
+          "confirm"
+        ]
+      },
+      "plan.suspend": {
+        "required_fields": [
+          "plan_id",
+          "evidence_ref",
+          "confirm"
+        ]
+      },
+      "coverage.request": {
+        "required_fields": [
+          "patient_id",
+          "plan_id",
+          "terms_ref",
+          "member_ref",
+          "confirm"
+        ]
+      },
+      "coverage.review": {
+        "required_fields": [
+          "coverage_id",
+          "decision",
+          "evidence_ref",
+          "confirm"
+        ]
+      },
+      "coverage.suspend": {
+        "required_fields": [
+          "coverage_id",
+          "evidence_ref",
+          "confirm"
+        ]
+      },
+      "coverage.withdraw": {
+        "required_fields": [
+          "patient_id",
+          "coverage_id",
+          "confirm"
+        ]
+      },
+      "claim.decide": {
+        "required_fields": [
+          "share_id",
+          "decision",
+          "coverage_id",
+          "reason",
+          "evidence_ref",
+          "confirm"
+        ]
+      },
+      "claim.reopen": {
+        "required_fields": [
+          "share_id",
+          "evidence_ref",
+          "confirm"
+        ]
+      },
+      "claim.respond": {
+        "required_fields": [
+          "provider_id",
+          "share_id",
+          "decision_id",
+          "evidence_ref",
+          "confirm"
+        ]
+      },
+      "remittance.propose": {
+        "required_fields": [
+          "share_id",
+          "amount_minor",
+          "currency",
+          "external_ref",
+          "evidence_ref",
+          "settled_on",
+          "confirm"
+        ]
+      },
+      "remittance.review": {
+        "required_fields": [
+          "remittance_id",
+          "decision",
+          "evidence_ref",
+          "confirm"
+        ]
+      }
+    },
+    "response": "id, status, replayed; accepted remittance also returns original Core reconciliation result"
+  },
+  "read": [
+    "GET /api/v1/c-payers/organizations",
+    "GET /api/v1/c-payers/directory?offset=0",
+    "GET /api/v1/c-payers/patients/{patient}?offset=0",
+    "GET /api/v1/c-payers/providers/{provider}?offset=0",
+    "GET /api/v1/c-payers/providers/{provider}/agreements?offset=0",
+    "GET /api/v1/c-payers/{organization}/views/{view}?offset=0&month=YYYY-MM",
+    "GET /api/v1/c-payers/{organization}/claims/{share}/eligibility"
+  ],
+  "views": [
+    "claims",
+    "coverage",
+    "plans",
+    "agreements",
+    "remittances",
+    "report",
+    "reconciliation-report",
+    "funding",
+    "funding-pending",
+    "audit"
+  ],
+  "money": "Integer minor units, explicit currency. No mixed-currency totals. Browser displays major currency units and converts decimal input exactly.",
+  "external_settlement": "recorded only after independent review; no funds transferred",
+  "decision_reasons": {
+    "approved": [
+      "coverage_verified"
+    ],
+    "declined": [
+      "not_covered",
+      "contract_mismatch",
+      "evidence_not_accepted",
+      "other_reviewed"
+    ],
+    "needs_information": [
+      "coverage_evidence_required",
+      "provider_evidence_required",
+      "allocation_query"
+    ]
+  },
+  "operation_choice_values": {
+    "coverage.review.decision": [
+      "active",
+      "declined"
+    ],
+    "claim.decide.decision": [
+      "approved",
+      "declined",
+      "needs_information"
+    ],
+    "claim.decide.coverage_id": "Matching coverage UUID for approval, null for decline/information",
+    "funding.review.decision": [
+      "approve",
+      "reject"
+    ],
+    "remittance.review.decision": [
+      "accepted",
+      "declined"
+    ]
+  },
+  "errors": {
+    "401": "authentication expired/invalid",
+    "403": "authority or role denied",
+    "404": "not authorized or not found",
+    "409": "state, retry or idempotency conflict",
+    "422": "validation",
+    "503": "disabled or unavailable"
+  }
+}
